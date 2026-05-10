@@ -1,188 +1,152 @@
-:root {
-  --flyer-red: #7c2d12;
-  --flyer-navy: #0f172a;
-  --flyer-gold: #b45309;
-  --flyer-bg: #ffffff;
-  --v2-neon: #34d399;
-}
-
-
 .va-kit-replica {
-  padding: 100px 0;
-  background-color: #f8fafc; 
+  padding: clamp(4rem, 12vh, 8rem) 0;
+  background-color: var(--white);
 }
 
 .va-flyer-canvas {
-  background: var(--flyer-bg);
-  border-radius: 12px;
+  background: var(--bone);
+  border-radius: var(--radius);
   position: relative;
   overflow: hidden;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 650px;
-  box-shadow: 0 40px 100px rgba(15, 23, 42, 0.1);
-  max-width: 1200px;
+  min-height: 700px;
+  box-shadow: var(--shadow);
+  max-width: 1300px;
   margin: 0 auto;
+  border: 1px solid rgba(0,0,0,0.03);
 }
 
 /* LADO IZQUIERDO */
 .va-flyer-left {
-  padding: 60px;
+  padding: clamp(2rem, 5vw, 4rem);
   display: flex;
   flex-direction: column;
-  gap: 30px;
-  background-image: radial-gradient(circle at top left, rgba(124, 45, 18, 0.03), transparent);
+  gap: 2rem;
+  background: linear-gradient(135deg, rgba(212, 163, 115, 0.05) 0%, transparent 100%);
 }
 
 .va-flyer-header h2 {
-  color: var(--flyer-navy);
-  font-size: 52px; /* Reducido de 64px */
+  color: var(--dark);
+  font-size: var(--fs-lg);
   font-weight: 950;
-  line-height: 1.1; /* Aumentado de 0.85 para evitar solapamiento */
-  margin: 0 0 10px;
-  letter-spacing: -2px;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
 }
 
 .va-flyer-header h2 span {
   display: block;
-  color: var(--flyer-red);
-  font-size: 60px; /* Reducido de 72px */
+  color: var(--copper);
 }
 
 .va-flyer-subtitle {
-  background: var(--flyer-navy);
-  color: #fff;
-  padding: 10px 20px;
-  font-size: 18px;
-  font-weight: 900;
-  display: inline-block;
-  width: fit-content;
-  border-radius: 4px;
+  color: var(--copper-dark);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 2px;
   text-transform: uppercase;
-  margin-bottom: 5px;
 }
 
 .va-flyer-desc {
-  font-size: 20px;
-  color: #64748b;
-  font-style: italic;
-  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--stone);
+  line-height: 1.6;
 }
 
 /* Iconos Superiores */
 .va-flyer-top-features {
-  display: flex;
-  gap: 30px;
-  margin-top: 10px;
-}
-
-.va-flyer-feat-icon {
-  width: 70px;
-  height: 70px;
-  border: 2px solid #e2e8f0;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 12px;
-  font-size: 32px;
-  background: #fff;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 1rem;
 }
 
 .va-flyer-feat-item {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  cursor: pointer;
-  transition: transform 0.3s ease;
+  gap: 1rem;
+  background: var(--white);
+  padding: 1.25rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+  border: 1px solid rgba(0,0,0,0.02);
+  transition: var(--transition);
 }
 
 .va-flyer-feat-item:hover {
-  transform: translateY(-6px);
+  transform: translateY(-5px);
+  border-color: var(--copper);
 }
 
-.va-flyer-feat-item:hover .va-flyer-feat-icon {
-  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
-  border-color: var(--flyer-gold);
+.va-flyer-feat-icon {
+  font-size: 1.5rem;
+  background: var(--bone);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
 }
 
 .va-flyer-feat-item span {
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--flyer-navy);
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--dark);
   text-transform: uppercase;
-  display: block;
-  line-height: 1.2;
+  line-height: 1.4;
 }
 
 /* Sección INCLUYE */
 .va-flyer-incluye {
   margin-top: auto;
-  border: 2px solid #f1f5f9;
-  border-radius: 16px;
-  padding: 30px 20px 20px;
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: var(--radius);
+  padding: 2.5rem 1.5rem 1.5rem;
   position: relative;
-  background: #fff;
+  background: var(--white);
 }
 
 .va-flyer-incluye-label {
   position: absolute;
-  top: -15px;
-  left: 20px;
-  background: var(--flyer-red);
+  top: -12px;
+  left: 2rem;
+  background: var(--dark);
   color: #fff;
-  padding: 6px 18px;
-  font-size: 14px;
-  font-weight: 950;
-  border-radius: 6px;
-  box-shadow: 0 4px 10px rgba(124, 45, 18, 0.3);
+  padding: 4px 16px;
+  font-size: 0.7rem;
+  font-weight: 900;
+  border-radius: 100px;
+  letter-spacing: 1px;
 }
 
 .va-flyer-incluye-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
+  gap: 1rem;
 }
 
 .va-incluye-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
   text-align: center;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  padding: 15px 10px;
-  border-radius: 14px;
-  background: #fdfdfd;
-  border: 1.5px solid #f1f5f9;
-}
-
-.va-incluye-item:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 15px 30px rgba(124, 45, 18, 0.1);
-  border-color: var(--flyer-red);
-  background: #fff;
 }
 
 .va-incluye-item img {
   width: 100%;
-  max-width: 80px;
-  margin-bottom: 8px;
-  transition: none; /* El efecto ahora está en el padre */
+  border-radius: 12px;
+  margin-bottom: 0.5rem;
+  background: var(--bone);
+  padding: 5px;
 }
 
 .va-incluye-item span {
-  font-size: 11px;
+  font-size: 0.65rem;
   font-weight: 800;
-  color: #334155;
+  color: var(--stone);
   text-transform: uppercase;
   display: block;
-  line-height: 1.1;
-  width: 100%;
-  word-break: break-word;
-  margin-top: 5px;
+  line-height: 1.3;
 }
 
 /* LADO DERECHO */
@@ -191,88 +155,91 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #fff;
+  background: var(--white);
 }
 
 .va-flyer-main-prod {
-  width: 90%; /* Ajustado para que no toque los bordes y respire */
-  transform: none;
+  width: 85%;
   z-index: 1;
-  display: block;
-  margin: 0 auto;
 }
 
 .va-flyer-grad-badge {
   position: absolute;
-  top: 22%;
-  right: 20%;
-  text-align: center;
-  z-index: 2;
+  top: 15%;
+  left: 10%;
+  z-index: 10;
 }
 
 .va-flyer-grad-val {
-  background: var(--flyer-red);
+  background: var(--copper);
   color: #fff;
-  padding: 8px 30px;
+  padding: 10px 24px;
   border-radius: 100px;
-  font-size: 24px;
+  font-size: 1.5rem;
   font-weight: 950;
-  box-shadow: 0 10px 20px rgba(124, 45, 18, 0.2);
+  box-shadow: 0 10px 30px rgba(212, 163, 115, 0.3);
 }
 
 /* CAJA DE PRECIO PREMIUM */
 .va-flyer-price-box {
   position: absolute;
-  top: 50px;
-  right: 50px;
-  background: var(--flyer-navy);
+  bottom: 3rem;
+  right: 3rem;
+  background: var(--dark);
   color: #fff;
-  padding: 30px;
-  border-radius: 20px;
+  padding: 2.5rem;
+  border-radius: var(--radius);
   text-align: center;
-  min-width: 220px;
-  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
-  z-index: 3;
+  min-width: 260px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.25);
+  z-index: 15;
+  border: 1px solid rgba(255,255,255,0.05);
 }
 
 .va-flyer-price-head {
-  font-size: 24px;
-  font-weight: 950;
-  border-bottom: 2px dashed rgba(255,255,255,0.2);
-  padding-bottom: 10px;
-  margin-bottom: 15px;
+  font-size: 1.25rem;
+  font-weight: 900;
+  opacity: 0.6;
+  margin-bottom: 0.5rem;
 }
 
 .va-flyer-price-val {
-  font-size: 48px;
+  font-size: 3.5rem;
   font-weight: 950;
   line-height: 1;
+  color: var(--accent);
+}
+
+.va-flyer-price-unit {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-top: 1rem;
+  opacity: 0.8;
 }
 
 .va-flyer-ahorra-badge {
   position: absolute;
-  top: 50%;
-  right: -35px;
-  background: var(--flyer-red);
-  width: 80px;
-  height: 80px;
+  top: -20px;
+  left: -20px;
+  background: var(--copper);
+  width: 70px;
+  height: 70px;
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border: 5px solid #fff;
-  transform: translateY(-50%);
+  border: 3px solid var(--white);
   box-shadow: 0 10px 20px rgba(0,0,0,0.1);
 }
 
-.va-flyer-ahorra-badge span:last-child { font-size: 24px; font-weight: 950; }
+.va-flyer-ahorra-badge span { font-size: 0.6rem; font-weight: 900; line-height: 1; }
 
 /* FOOTER BAR */
 .va-flyer-footer {
   grid-column: span 2;
-  background: var(--flyer-navy);
-  padding: 25px 60px;
+  background: var(--dark);
+  padding: 1.5rem 4rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -280,241 +247,47 @@
 }
 
 .va-flyer-footer span {
-  font-size: 13px;
-  font-weight: 900;
+  font-size: 0.75rem;
+  font-weight: 800;
   text-transform: uppercase;
-  line-height: 1.3;
-  white-space: nowrap;
+  opacity: 0.7;
 }
 
 .va-flyer-cta-text {
-  font-size: 20px;
-  font-weight: 950;
-  color: var(--flyer-navy);
-  background: #fff;
-  padding: 12px 35px;
-  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 900;
+  color: var(--dark);
+  background: var(--white);
+  padding: 12px 32px;
+  border-radius: 100px;
   text-transform: uppercase;
   text-decoration: none;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  display: inline-block;
-  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  transition: var(--transition);
 }
 
 .va-flyer-cta-text:hover {
-  background: var(--flyer-red);
+  background: var(--copper);
   color: #fff;
   transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(124, 45, 18, 0.4);
 }
 
-/* RESPONSIVO */
-@media (max-width: 1100px) {
-  /* Layout principal: una sola columna más temprano */
-  .va-flyer-canvas {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  /* Lado izquierdo: centrar todo el contenido */
-  .va-flyer-left {
-    padding: 40px 20px;
-    align-items: center;
-    text-align: center;
-    gap: 20px;
-  }
-
-  .va-flyer-header h2 {
-    font-size: 38px;
-    text-align: center;
-    letter-spacing: -1px;
-  }
-
-  .va-flyer-header h2 span { font-size: 42px; }
-
-  .va-flyer-subtitle {
-    width: 100%;
-    text-align: center;
-    box-sizing: border-box;
-    font-size: 16px;
-  }
-
-  .va-flyer-desc { font-size: 16px; }
-
-  .va-flyer-top-features {
-    justify-content: center;
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-
-  .va-flyer-feat-icon { width: 60px; height: 60px; font-size: 24px; }
-
-  .va-flyer-incluye-grid {
-    grid-template-columns: repeat(2, 1fr); /* 2 columnas para que respiren */
-    gap: 12px;
-  }
-
-  /* Lado derecho: imagen normal + precio como tarjeta */
-  .va-flyer-right {
-    flex-direction: column;
-    padding: 20px 10px 40px;
-    gap: 30px;
-    position: static;
-    background: #fff;
-  }
-
-  .va-flyer-main-prod {
-    width: 100%;
-    max-width: 300px;
-    transform: none;
-    margin: 0 auto;
-    display: block;
-  }
-
-  /* Badge "1.60 A 3MTS": quitar posición absoluta, mostrarlo normalmente */
-  .va-flyer-grad-badge {
-    position: static;
-    margin: 0 auto;
-  }
-
-  /* Caja de precio: quitar posición absoluta, convertir en tarjeta de flujo normal */
-  .va-flyer-price-box {
-    position: static;
-    width: 100%;
-    max-width: 360px;
-    margin: 0 auto;
-    padding: 24px;
-    border-radius: 16px;
-    box-sizing: border-box;
-  }
-
-  .va-flyer-price-val { font-size: 40px; }
-  .va-flyer-price-head { font-size: 18px; }
-
-  /* Badge "AHORRA": quitar el absolute que lo hacía volar fuera */
-  .va-flyer-ahorra-badge {
-    position: static;
-    transform: none;
-    margin: 16px auto 0;
-    width: 90px;
-    height: 90px;
-  }
-
-  /* Footer: apilar verticalmente */
-  .va-flyer-footer {
-    grid-column: span 1;
-    flex-direction: column;
-    gap: 16px;
-    padding: 24px 20px;
-    text-align: center;
-  }
-
-  .va-flyer-footer span {
-    white-space: normal;
-    font-size: 13px;
-  }
-
-  .va-flyer-cta-text {
-    background: #fff;
-    color: var(--flyer-navy);
-    width: 100%;
-    box-sizing: border-box;
-    text-align: center;
-    padding: 16px;
-    font-size: 18px;
-  }
-
-  .va-flyer-cta-text:hover {
-    background: var(--flyer-red);
-    color: #fff;
-  }
+@media (max-width: 1024px) {
+  .va-flyer-canvas { grid-template-columns: 1fr; }
+  .va-flyer-left { text-align: center; align-items: center; }
+  .va-flyer-footer { grid-column: span 1; flex-direction: column; gap: 2rem; text-align: center; }
+  .va-flyer-right { padding: 4rem 0; }
+  .va-flyer-price-box { position: relative; bottom: 0; right: 0; margin: 2rem auto; }
 }
 
-/* ═══════════════════════════════════════
-   DARK THEME
-   ═══════════════════════════════════════ */
-.dark-theme .va-kit-replica {
-  background-color: var(--bone);
-}
-
-.dark-theme .va-flyer-canvas {
-  background: var(--white);
-  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-.dark-theme .va-flyer-left {
-  background-image: none;
-}
-
-.dark-theme .va-flyer-header h2 {
-  color: #f1f5f9;
-}
-
-.dark-theme .va-flyer-desc {
-  color: #94a3b8;
-}
-
-.dark-theme .va-flyer-feat-icon {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.dark-theme .va-flyer-feat-item span {
-  color: #e2e8f0;
-}
-
-.dark-theme .va-flyer-incluye {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.dark-theme .va-incluye-item {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.06);
-}
-
-.dark-theme .va-incluye-item span {
-  color: #94a3b8;
-}
-
-.dark-theme .va-flyer-right {
-  background: rgba(255, 255, 255, 0.02);
-}
-
-/* ── EFECTO PARALLAX KIT ── */
-.va-flyer-right {
-  perspective: 1000px;
-  overflow: visible !important; /* Permitir que el badge flote fuera si es necesario */
-}
-
-.kit-parallax-bg {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 500px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(180, 83, 9, 0.15) 0%, transparent 70%);
-  border-radius: 50%;
-  z-index: 0;
-  pointer-events: none;
-  filter: blur(40px);
-  animation: pulseAura 4s infinite alternate ease-in-out;
-}
-
-@keyframes pulseAura {
-  from { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
-  to { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
-}
-
-.kit-parallax-layer {
-  transition: transform 0.1s ease-out;
-  will-change: transform;
-}
-
-/* Asegurar que el badge esté sobre el producto */
-.va-flyer-grad-badge {
-  z-index: 10;
-}
+/* Dark Theme Adaptations */
+.dark-theme .va-kit-replica { background: #020617; }
+.dark-theme .va-flyer-canvas { background: #0f172a; }
+.dark-theme .va-flyer-left { background: linear-gradient(135deg, rgba(212, 163, 115, 0.05) 0%, transparent 100%); }
+.dark-theme .va-flyer-header h2 { color: #f8fafc; }
+.dark-theme .va-flyer-desc { color: #94a3b8; }
+.dark-theme .va-flyer-feat-item { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.05); }
+.dark-theme .va-flyer-feat-item span { color: #f8fafc; }
+.dark-theme .va-flyer-incluye { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.05); }
+.dark-theme .va-flyer-right { background: #0f172a; }
+.dark-theme .va-flyer-price-box { background: #020617; border-color: var(--copper); }
+.dark-theme .va-flyer-cta-text { background: #f8fafc; color: #020617; }

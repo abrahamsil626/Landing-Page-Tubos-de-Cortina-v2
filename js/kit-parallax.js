@@ -79,34 +79,6 @@ function initKitParallax() {
             ]
         },
         {
-            triggerId: 'auth-trigger-1',
-            layers: [
-                { id: 'auth-block-1', factor: 20 },
-                { id: 'auth-glare-1', isGlare: true }
-            ]
-        },
-        {
-            triggerId: 'auth-trigger-2',
-            layers: [
-                { id: 'auth-block-2', factor: 20 },
-                { id: 'auth-glare-2', isGlare: true }
-            ]
-        },
-        {
-            triggerId: 'auth-trigger-3',
-            layers: [
-                { id: 'auth-block-3', factor: 20 },
-                { id: 'auth-glare-3', isGlare: true }
-            ]
-        },
-        {
-            triggerId: 'auth-trigger-4',
-            layers: [
-                { id: 'auth-block-4', factor: 20 },
-                { id: 'auth-glare-4', isGlare: true }
-            ]
-        },
-        {
             triggerId: 'bt-trigger-infog',
             layers: [
                 { id: 'bt-img-infog', factor: 30 },

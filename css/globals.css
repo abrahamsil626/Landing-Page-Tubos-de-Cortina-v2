@@ -7,35 +7,36 @@
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;900&display=swap');
 
 :root {
-    /* Color Palette */
-    --copper: #c88264;
-    --dark: #1c1917;
-    --stone: #292524;
-    --stone-light: #44403c;
-    --bone: #fcfbf9;
+    /* Color Palette - Premium & High Conversion */
+    --copper: #d4a373;        /* Refined warmer copper */
+    --copper-dark: #b5835a;
+    --dark: #0f172a;          /* Rich Navy/Black for better contrast */
+    --stone: #334155;         /* Slate for secondary text */
+    --stone-light: #64748b;
+    --bone: #f8fafc;          /* Cleaner background */
     --white: #ffffff;
     --success: #10b981;
     --danger: #ef4444;
+    --accent: #fbbf24;        /* Golden accent */
     
-    /* Typography (Refined Fluid Scale - Better Mobile Support) */
-    --fs-xl: clamp(1.4rem, 8vw, 3.5rem);   /* Hero Titles (Smaller min for mobile) */
-    --fs-lg: clamp(1.2rem, 6vw, 2.4rem);   /* Section Titles (Smaller min for mobile) */
-    --fs-base: clamp(0.95rem, 4vw, 1.2rem); /* Body Text */
-    --fs-sm: clamp(0.8rem, 3vw, 1rem);    /* Small Text */
+    /* Typography (Refined Fluid Scale) */
+    --fs-xl: clamp(2.5rem, 10vw, 4.5rem);   /* High impact hero titles */
+    --fs-lg: clamp(1.8rem, 8vw, 2.8rem);    /* Strong section titles */
+    --fs-base: clamp(1rem, 2vw, 1.125rem);  /* Comfortable reading */
+    --fs-sm: clamp(0.875rem, 1.5vw, 1rem);
     
-    /* Premium Visual Effects Variables */
-    --glow-amber: rgba(217, 119, 6, 0.4);      /* Warm golden amber for main glows */
-    --glow-champagne: rgba(253, 230, 138, 0.3); /* Soft warm light for highlights */
-    --glass-bg: rgba(255, 255, 255, 0.7);     /* Light glass */
-    --glass-border: rgba(255, 255, 255, 0.5); /* Light glass border */
-    --glass-dark-bg: rgba(28, 25, 23, 0.85);  /* Dark glass (stone base) */
-    --glass-dark-border: rgba(200, 130, 100, 0.2); /* Copper tinted border */
+    /* Premium Visual Effects */
+    --glow-amber: rgba(212, 163, 115, 0.3);
+    --glass-bg: rgba(255, 255, 255, 0.8);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-dark-bg: rgba(15, 23, 42, 0.9);
+    --glass-dark-border: rgba(212, 163, 115, 0.2);
     
-    /* Spacing & Transitions */
-    --gap: clamp(1rem, 3vw, 2rem);
-    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --shadow: 0 10px 30px rgba(0,0,0,0.1);
-    --shadow-glow: 0 0 40px var(--glow-amber);
+    /* Spacing & Borders */
+    --gap: clamp(1.5rem, 5vw, 4rem);
+    --radius: 24px;           /* Modern rounded look */
+    --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    --shadow: 0 20px 50px rgba(0,0,0,0.08);
 }
 
 /* --- Dark Theme Overrides --- */
@@ -133,36 +134,71 @@ img {
     display: block;
 }
 
-/* --- Layout Utilities (Vanilla CSS) --- */
+/* --- Layout Utilities --- */
+.va-section {
+    padding: clamp(4rem, 12vh, 8rem) 0;
+    position: relative;
+}
 
 .va-container {
-    max-width: 1200px;
+    max-width: 1300px;
     margin: 0 auto;
     padding: 0 var(--gap);
 }
 
 .va-grid {
     display: grid;
-    gap: var(--gap);
+    gap: 3rem;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 }
 
-.va-flex {
-    display: flex;
-    gap: var(--gap);
-    flex-wrap: wrap;
-    align-items: center;
+/* Premium Typography Elevations */
+h1, .va-h1 {
+    font-size: var(--fs-xl);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
 }
 
-/* Responsive Text Overrides */
-@media (max-width: 600px) {
-    h1, .va-h1 { font-size: 1.8rem !important; }
-    h2, .va-h2 { font-size: 1.5rem !important; }
-    h3, .va-h3 { font-size: 1.2rem !important; }
-    
-    .va-container {
-        padding: 0 15px; /* Consistent mobile padding */
+h2, .va-h2 {
+    font-size: var(--fs-lg);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.section-title-wrap {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 4rem;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    background: rgba(212, 163, 115, 0.1);
+    color: var(--copper-dark);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(212, 163, 115, 0.2);
+}
+
+/* Responsive Overrides */
+@media (max-width: 768px) {
+    :root {
+        --gap: 1.5rem;
     }
+    .va-section {
+        padding: 4rem 0;
+    }
+    h1, .va-h1 { font-size: 2.5rem; }
+    h2, .va-h2 { font-size: 2rem; }
 }
 
 /* --- Typography Helpers --- */
@@ -207,48 +243,27 @@ img {
     object-position: center;
 }
 
-/* --- Scroll Animations (Glimmer Style) --- */
-.glow-on-scroll {
-    opacity: 0;
-    filter: blur(2px);
-    transform: translateY(24px);
-    transition: opacity 0.75s cubic-bezier(0.4,0,0.2,1),
-                filter 0.75s cubic-bezier(0.4,0,0.2,1),
-                transform 0.75s cubic-bezier(0.4,0,0.2,1),
-                text-shadow 0.75s ease;
+/* --- Premium Micro-Animations --- */
+.hover-lift {
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.glow-on-scroll.glow-active {
-    opacity: 1;
-    filter: blur(0);
-    transform: translateY(0);
-    text-shadow: 0 0 20px var(--glow-champagne);
+.hover-lift:hover {
+    transform: translateY(-8px);
 }
 
-/* Stagger delay helpers */
-.glow-delay-1 { transition-delay: 0.1s; }
-.glow-delay-2 { transition-delay: 0.2s; }
-.glow-delay-3 { transition-delay: 0.3s; }
-.glow-delay-4 { transition-delay: 0.4s; }
-.glow-delay-5 { transition-delay: 0.5s; }
-.glow-delay-6 { transition-delay: 0.6s; }
-
-.scrub-text {
-    --scrub-progress: 0;
-    --scrub-percent: calc(var(--scrub-progress) * 100%);
-    background: linear-gradient(to right, var(--dark) var(--scrub-percent), rgba(0,0,0,0.12) var(--scrub-percent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    display: inline-block;
-    will-change: background;
+.va-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 2.5rem;
+    border: 1px solid rgba(0,0,0,0.03);
+    box-shadow: var(--shadow);
+    transition: var(--transition);
 }
 
-.dark-theme .scrub-text {
-    background: linear-gradient(to right, #fff var(--scrub-percent), #333 var(--scrub-percent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+.va-card:hover {
+    box-shadow: 0 30px 60px rgba(0,0,0,0.12);
+    border-color: rgba(212, 163, 115, 0.2);
 }
 
 /* --- CTA Shimmer Effect --- */
@@ -602,184 +617,83 @@ body.cursor-hover #va-cursor-dot {
     left: 0;
     width: 100vw;
     height: 100vh;
-    background: #0b0a09;
-    z-index: 999999;
+    background: #000;
+    z-index: 1000000;
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 24px;
-    transition: opacity 0.6s ease, visibility 0.6s ease;
+    transition: opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), visibility 0.8s;
 }
 
 #va-preloader.loaded {
     opacity: 0;
     visibility: hidden;
-    pointer-events: none;
+}
+
+.preloader-content {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
 }
 
 .preloader-brand {
-    font-size: 1.6rem;
+    font-size: 2rem;
     font-weight: 900;
     color: #fff;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
     text-transform: uppercase;
     opacity: 0;
-    animation: preloader-fade-in 0.8s 0.2s ease forwards;
+    transform: translateY(20px);
+    animation: preloader-fade-up 0.8s 0.2s ease forwards;
 }
 
 .preloader-brand span {
     color: var(--copper);
+    display: block;
+    font-size: 1.2rem;
+    letter-spacing: 8px;
+    margin-top: 5px;
 }
 
 .preloader-bar {
-    width: 160px;
-    height: 3px;
+    width: 200px;
+    height: 2px;
     background: rgba(255, 255, 255, 0.1);
-    border-radius: 3px;
+    border-radius: 4px;
     overflow: hidden;
     opacity: 0;
-    animation: preloader-fade-in 0.8s 0.5s ease forwards;
+    animation: preloader-fade-up 0.8s 0.4s ease forwards;
 }
 
 .preloader-bar-fill {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, var(--copper), #fbbf24);
-    border-radius: 3px;
-    animation: preloader-fill 1.8s 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    background: linear-gradient(90deg, var(--copper), var(--accent));
+    animation: preloader-fill 2s 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
-@keyframes preloader-fade-in {
-    from { opacity: 0; transform: translateY(10px); }
-    to   { opacity: 1; transform: translateY(0); }
+.preloader-status {
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    opacity: 0;
+    animation: preloader-fade-up 0.8s 0.6s ease forwards;
+}
+
+@keyframes preloader-fade-up {
+    to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes preloader-fill {
-    0%   { width: 0%; }
-    60%  { width: 70%; }
-    100% { width: 100%; }
+    to { width: 100%; }
 }
 
-/* ═══════════════════════════════════════════════════
-   CINEMATIC INTRO (ABYSS + GLASS SHATTER)
-   ═══════════════════════════════════════════════════ */
-:root {
-  --crack-delay: 5s; /* El tiempo inmersivo antes de romperse */
-}
-
-#cinematic-intro {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  background: #020202; /* Fondo profundo para que el shader y texto resalten */
-  overflow: hidden;
-  transition: opacity 1.2s ease-in-out, visibility 1.2s ease-in-out;
-}
-
-#cinematic-intro.loaded {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-#abyss-canvas {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  opacity: 0.8; /* Más visible ahora que es una cinemática completa */
-}
-
-#abyss-hud {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  opacity: 0.6; /* HUD sutil como contexto */
-  pointer-events: none;
-}
-
-#glass-shatter-container {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 3; 
-  pointer-events: none;
-}
-
-#shatter-svg {
-  width: 90vw;
-  max-width: 1000px;
-  height: auto;
-}
-
-/* ── ANIMACIONES DEL CRISTAL ROTO ── */
-#title-text {
-  animation: shake 0.3s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
-  animation-delay: var(--crack-delay);
-}
-
-#title-left, #title-middle, #title-right {
-  transform-origin: 50% 50%;
-}
-
-#title-left { clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%); }
-#title-middle { clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); display: none; }
-#title-right { clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%); }
-
-#title-left {
-  animation: 
-    left-scale 3s ease-in-out both, 
-    shatter-left 0.8s cubic-bezier(0.25, 1, 0.5, 1) both;
-  animation-delay: 0s, var(--crack-delay);
-}
-
-#title-right {
-  animation: 
-    right-scale 3s ease-in-out both, 
-    shatter-right 0.8s cubic-bezier(0.25, 1, 0.5, 1) both;
-  animation-delay: 0s, var(--crack-delay);
-}
-
-#crack {
-  animation: show-crack 0.1s both;
-  animation-delay: var(--crack-delay);
-}
-
-@keyframes left-scale {
-  0% { transform: scale(1.1) translateX(10px); opacity: 0; filter: blur(4px); }
-  100% { transform: scale(1) translateX(0); opacity: 1; filter: blur(0); }
-}
-
-@keyframes right-scale {
-  0% { transform: scale(1.1) translateX(-10px); opacity: 0; filter: blur(4px); }
-  100% { transform: scale(1) translateX(0); opacity: 1; filter: blur(0); }
-}
-
-@keyframes show-crack {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes shatter-left {
-  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; filter: blur(0); }
-  50% { filter: blur(2px); opacity: 1; }
-  100% { transform: translate(-15vw, 10vh) rotate(-15deg) scale(0.9); filter: blur(10px); opacity: 0; }
-}
-
-@keyframes shatter-right {
-  0% { transform: translate(0, 0) rotate(0deg); opacity: 1; filter: blur(0); }
-  50% { filter: blur(2px); opacity: 1; }
-  100% { transform: translate(15vw, -10vh) rotate(10deg) scale(0.9); filter: blur(10px); opacity: 0; }
-}
-
-@keyframes shake {
-  10%, 90% { transform: translate3d(-1px, 0, 0); filter: blur(2px); }
-  20%, 80% { transform: translate3d(2px, 0, 0); filter: blur(1px); }
-  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); filter: blur(4px); }
-  40%, 60% { transform: translate3d(4px, 0, 0); filter: blur(2px); }
-}
+/* --- CLEAN UP OLD CINEMATIC --- */
+#cinematic-intro { display: none; }
 
 .hud-header {
     position: absolute;

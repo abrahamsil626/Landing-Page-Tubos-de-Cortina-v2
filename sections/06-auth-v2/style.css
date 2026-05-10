@@ -1,165 +1,170 @@
-/* 06-AUTH-V2 — SECCIÓN DE AUTORIDAD Y CONFIANZA */
-:root {
-  --auth-navy: #0f172a;
-  --auth-gold: #b45309;
-  --auth-bg: #f8fafc;
-}
-
 .va-auth-v2 {
-  padding: 100px 0;
-  background-color: var(--auth-bg);
+  padding: clamp(4rem, 10vh, 8rem) 0;
+  background-color: var(--bone);
+  position: relative;
 }
 
 .va-auth-canvas {
-  background: #fff;
-  max-width: 1100px;
+  background: var(--white);
+  max-width: 1200px;
   margin: 0 auto;
-  border-radius: 24px;
-  padding: 60px;
-  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.05);
+  border-radius: var(--radius);
+  padding: clamp(2rem, 5vw, 4rem);
+  box-shadow: var(--shadow);
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
+  grid-template-columns: 0.8fr 1.2fr;
   gap: 60px;
   align-items: center;
+  border: 1px solid rgba(0,0,0,0.03);
 }
 
 /* Lado Izquierdo: El Sello de Confianza */
 .va-auth-badge-wrap {
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .va-auth-stamp {
-  width: 180px;
-  height: 180px;
-  border: 4px solid var(--auth-gold);
+  width: 200px;
+  height: 200px;
+  border: 2px solid var(--copper);
   border-radius: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin: 0 auto 30px;
+  margin-bottom: 2rem;
   position: relative;
+  background: var(--white);
+  transition: var(--transition);
 }
 
 .va-auth-stamp::after {
   content: '';
   position: absolute;
-  top: 10px; left: 10px; right: 10px; bottom: 10px;
-  border: 1px dashed var(--auth-gold);
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 1px dashed var(--copper-dark);
   border-radius: 50%;
+  opacity: 0.5;
+}
+
+.va-auth-stamp:hover {
+  transform: rotate(5deg) scale(1.05);
 }
 
 .va-auth-stamp span {
-  font-size: 12px;
-  font-weight: 900;
-  color: var(--auth-gold);
-  text-transform: uppercase;
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: var(--copper-dark);
+  letter-spacing: 2px;
 }
 
 .va-auth-stamp strong {
-  font-size: 32px;
+  font-size: 2.2rem;
   font-weight: 950;
-  color: var(--auth-navy);
+  color: var(--dark);
   line-height: 1;
+  margin: 4px 0;
+}
+
+.va-auth-company {
+  margin-top: 1rem;
+}
+
+.va-company-name {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--dark);
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.va-company-ruc {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--stone-light);
+  letter-spacing: 1px;
 }
 
 /* Lado Derecho: Los Pilares */
 .va-auth-header h2 {
-  font-size: 48px;
+  font-size: var(--fs-lg);
   font-weight: 950;
-  color: var(--auth-navy);
-  line-height: 1;
-  margin-bottom: 30px;
+  color: var(--dark);
+  line-height: 1.1;
+  margin-bottom: 3rem;
   text-transform: uppercase;
-  letter-spacing: -2px;
+  letter-spacing: -0.03em;
+}
+
+.va-auth-header h2 span {
+  color: var(--copper);
 }
 
 .va-auth-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 16px;
+  gap: 20px;
 }
 
 .va-auth-item {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 20px;
+  background: var(--bone);
+  border: 1px solid rgba(0,0,0,0.05);
+  border-radius: 20px;
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  transition: all 0.3s ease;
+  gap: 12px;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
 }
 
 .va-auth-item:hover {
-  transform: translateY(-4px);
-  border-color: var(--auth-gold);
-  box-shadow: 0 10px 25px rgba(180, 83, 9, 0.08);
+  transform: translateY(-8px);
+  border-color: var(--copper);
+  background: var(--white);
+  box-shadow: 0 20px 40px rgba(212, 163, 115, 0.1);
 }
 
 .va-auth-item h4 {
-  font-size: 13px;
-  font-weight: 900;
-  color: var(--auth-navy);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--dark);
   text-transform: uppercase;
-  line-height: 1.3;
+  line-height: 1.4;
   margin: 0;
+  letter-spacing: 0.5px;
 }
 
 .va-auth-item p {
-  font-size: 13px;
-  color: #64748b;
-  line-height: 1.5;
+  font-size: 0.9rem;
+  color: var(--stone);
+  line-height: 1.6;
   margin: 0;
 }
 
 /* RESPONSIVO */
-@media (max-width: 992px) {
-  .va-auth-canvas { grid-template-columns: 1fr; padding: 40px 20px; text-align: center; }
-  .va-auth-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .va-auth-header h2 { font-size: 36px; }
-  .va-auth-item { text-align: left; }
+@media (max-width: 1024px) {
+  .va-auth-canvas { grid-template-columns: 1fr; gap: 40px; }
+  .va-auth-header h2 { text-align: center; }
 }
 
-@media (max-width: 500px) {
+@media (max-width: 640px) {
   .va-auth-grid { grid-template-columns: 1fr; }
+  .va-auth-item { text-align: center; }
 }
 
-/* ═══════════════════════════════════════
-   DARK THEME
-   ═══════════════════════════════════════ */
-.dark-theme .va-auth-v2 {
-  background-color: var(--bone);
-}
-
-.dark-theme .va-auth-canvas {
-  background: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-}
-
-.dark-theme .va-auth-header h2 {
-  color: #f1f5f9;
-}
-
-.dark-theme .va-auth-stamp strong {
-  color: #f1f5f9;
-}
-
-.dark-theme .va-auth-item {
-  background: rgba(255, 255, 255, 0.03);
-  border-color: rgba(255, 255, 255, 0.08);
-}
-
-.dark-theme .va-auth-item:hover {
-  border-color: var(--auth-gold);
-  box-shadow: 0 10px 25px rgba(180, 83, 9, 0.12);
-}
-
-.dark-theme .va-auth-item h4 {
-  color: #e2e8f0;
-}
-
-.dark-theme .va-auth-item p {
-  color: #94a3b8;
-}
+/* Dark Theme Adaptations */
+.dark-theme .va-auth-v2 { background: #020617; }
+.dark-theme .va-auth-canvas { background: #0f172a; border-color: rgba(255,255,255,0.05); }
+.dark-theme .va-company-name { color: #f8fafc; }
+.dark-theme .va-auth-header h2 { color: #f8fafc; }
+.dark-theme .va-auth-item { background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.05); }
+.dark-theme .va-auth-item:hover { background: rgba(255,255,255,0.05); border-color: var(--copper); }
+.dark-theme .va-auth-item h4 { color: #f8fafc; }
+.dark-theme .va-auth-item p { color: #94a3b8; }
+.dark-theme .va-auth-stamp { background: #0f172a; }
+.dark-theme .va-auth-stamp strong { color: #f8fafc; }

@@ -360,32 +360,29 @@ function initCTAShimmer() {
    8. CINEMATIC INTRO (ABYSS + GLASS SHATTER)
    ───────────────────────────────────────────── */
 function initPreloader() {
-    var cinematic = document.getElementById('cinematic-intro');
-    if (!cinematic) return;
+    var preloader = document.getElementById('va-preloader');
+    if (!preloader) return;
 
-    // Bloquear scroll mientras se reproduce la cinemática
+    // Bloquear scroll mientras se carga
     document.body.style.overflow = 'hidden';
 
-    // Calcular cuánto tiempo llevamos cargando la página
-    var elapsed = performance.now();
-    var targetTime = 6300; // 6.3 segundos de coreografía (5s intro + 0.8s shatter + margen)
-    var remaining = Math.max(0, targetTime - elapsed);
+    // Tiempo de carga sutil (2.2s para que se aprecie la marca pero no aburra)
+    var loadingTime = 2200;
 
     setTimeout(function() {
-        // Desvanecer cinemática
-        cinematic.classList.add('loaded');
+        // Desvanecer preloader
+        preloader.classList.add('loaded');
         
         // Restaurar scroll
         document.body.style.overflow = '';
         
-        // Retirar del DOM y apagar motor WebGL tras la transición (1.2s)
+        // Retirar del DOM tras la transición
         setTimeout(function() {
-            if (cinematic.parentNode) cinematic.parentNode.removeChild(cinematic);
-            window.dispatchEvent(new Event('abyss-destroy')); // Libera memoria GPU
-        }, 1200);
+            if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
+        }, 800);
         
-        console.log('Cinematic Intro: Completed');
-    }, remaining);
+        console.log('Premium Preloader: Completed');
+    }, loadingTime);
 }
 
 /* ─────────────────────────────────────────────

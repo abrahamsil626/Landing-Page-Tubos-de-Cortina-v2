@@ -5,12 +5,12 @@
 
 document.addEventListener('sectionsLoaded', () => {
     // ── BRANDING PROFESIONAL EN CONSOLA ──
-    const bannerStyle = 'background: #1c1917; color: #c88264; padding: 10px 20px; border-radius: 8px; font-weight: 900; font-size: 14px; border: 1px solid #c88264;';
-    const infoStyle   = 'color: #78716c; font-size: 11px; font-family: monospace;';
+    const bannerStyle = 'background: #0f172a; color: #d4a373; padding: 10px 20px; border-radius: 100px; font-weight: 900; font-size: 14px; border: 1px solid #d4a373;';
+    const infoStyle   = 'color: #64748b; font-size: 11px; font-family: monospace;';
     const successStyle = 'color: #10b981; font-weight: bold;';
 
-    console.log('%c SOMOS MARKETING PERÚ | Premium Landing Engine v3.0 ', bannerStyle);
-    console.log('%c🚀 Architecture: Modular v3.0 | Fonts: Montserrat & Poppins | Core: Three.js & GSAP', infoStyle);
+    console.log('%c SOMOS MARKETING PERÚ | Premium High-Impact Landing v4.0 ', bannerStyle);
+    console.log('%c🚀 Architecture: Modular v4.0 | Performance: Ultra High | UI: Premium Copper Edition', infoStyle);
     console.log('%c------------------------------------------------------------------', infoStyle);
 
     const modules = [
